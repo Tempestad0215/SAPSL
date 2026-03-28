@@ -1,0 +1,24 @@
+
+
+### login de sap
+// @no-log
+// @no-cookie-jar
+POST {{baseUrl}}/Login
+Content-Type: application/json
+
+{
+  "UserName": "{{user}}",
+  "Password": "{{pass}}",
+  "CompanyDB": "{{company}}"
+}
+
+> {%
+    client.global.set("sap_token", response.body.SessionId);
+ %}
+
+
+### Consultamos el nuevo productos
+// @no-cookie-jar
+GET {{baseUrl}}/Items
+    ?$top=1
+Cookie: B1SESSION={{sap_token}}
